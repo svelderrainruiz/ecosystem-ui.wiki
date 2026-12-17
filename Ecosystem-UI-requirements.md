@@ -2,7 +2,7 @@
 
 The official UI of ecosystem: one set of datatypes, read from one reading of the facts and shown by every technology. This page records the requirements before any code of the official UI exists (wiki first). The status panel requirements (`Status-panel-requirements`) remain the requirements of the panel block and are met by the same types.
 
-Published here from the wiki of the private repository ecosystem-ops (the same page, commit `0bec033`), where the status panel requirements (`Status-panel-requirements`, `PAN-REQ-...`) named below live. The type set and the parser are in this repository (`src`, `types`); its README carries the same open points.
+Published here from the wiki of the private repository ecosystem-ops (the same page, commit `0f0a149`), where the status panel requirements (`Status-panel-requirements`, `PAN-REQ-...`) named below live. The type set and the parser are in this repository (`src`, `types`); its README carries the same open points.
 
 Source of the page: the operator's word to the lead of 08:06:18+01:00 on 17 December 2026, verbatim: "I have a better idea. I need you to kickoff a design pass for new requirements meant to create the official UI for ecosystem. The initial scope will be using typescript only, because the full scope requires establishing the datatypes first as type definitions in LabVIEW, following the datatypes that typescript uses. Do not create a single datatype, you will establish a coherent set of datatypes that can be ported into LabVIEW once the design has been established."
 
