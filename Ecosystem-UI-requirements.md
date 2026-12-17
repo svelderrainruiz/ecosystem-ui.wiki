@@ -2,7 +2,7 @@
 
 The official UI of ecosystem: one set of datatypes, read from one reading of the facts and shown by every technology. This page records the requirements before any code of the official UI exists (wiki first). The status panel requirements (`Status-panel-requirements`) remain the requirements of the panel block and are met by the same types.
 
-Published here from the wiki of the private repository ecosystem-ops (the same page, commit `0a1e6b6`), where the status panel requirements (`Status-panel-requirements`, `PAN-REQ-...`) named below live. The type set and the parser are in this repository (`src`, `types`); its README carries the same open points.
+Published here from the wiki of the private repository ecosystem-ops (the same page, commit `0bec033`), where the status panel requirements (`Status-panel-requirements`, `PAN-REQ-...`) named below live. The type set and the parser are in this repository (`src`, `types`); its README carries the same open points.
 
 Source of the page: the operator's word to the lead of 08:06:18+01:00 on 17 December 2026, verbatim: "I have a better idea. I need you to kickoff a design pass for new requirements meant to create the official UI for ecosystem. The initial scope will be using typescript only, because the full scope requires establishing the datatypes first as type definitions in LabVIEW, following the datatypes that typescript uses. Do not create a single datatype, you will establish a coherent set of datatypes that can be ported into LabVIEW once the design has been established."
 
@@ -71,6 +71,30 @@ Publication: the type set and the parser are published in the public repository 
 - **Evidence.** Measured 17 December 2026 (run before 08:11:00+01:00, committed 08:11:07+01:00): `npm run typecheck` exits 0 (TypeScript 5.9.3, 9 type files and the example); a wrong state literal (`'X'`) is rejected with `TS2322`, exit 2, and the command exits 0 again once the test line is removed. Phase 1b (main `88e072c`): `npm test` (`node --test "test/*.test.ts"`) exits 0, 10 of 10 cases; with the name cut of `splitFact` reverted (the fault fixed in the gateway by 6aac416) 5 cases fail (exit 1); restored, exit 0.
 - **Status.** `Met`.
 - **Source.** The lead's design pass of 08:06:18+01:00 on 17 December 2026.
+
+## Trace to the system requirements (written 2026-12-17 08:41:57+01:00)
+
+The system requirements are the rows `SYS-REQ-001` to `SYS-REQ-078` of the system requirements specification of the installer kit (`docs/installer-spec/syrs.md` in `svelderrainruiz/ecosystem`, main `9357eb3`), the parent of every software requirement by the operator's direction of 08:36:26+01:00 on 17 December 2026 ("software requirements needs to be linked to system requirements"). Of the 8 requirements of this page, 1 have a parent on main, 5 have none (a proposed row follows each, for the operator's decision; the lead writes no row there) and 2 are rules of the work. The index of the requirements carries the same link in its column "System requirement".
+
+| Requirement | System requirement | Verified by |
+|---|---|---|
+| `UI-REQ-001` | SYS-REQ-054, SYS-REQ-055 | the parser tests (11 cases) and the gateway frame tests |
+| `UI-REQ-002` | rule of the work (not a system behaviour): no system parent by nature | - |
+| `UI-REQ-003` | no parent on main; proposed row P1 | `npm run typecheck` |
+| `UI-REQ-004` | no parent on main; proposed row P1 | `npm run typecheck` |
+| `UI-REQ-005` | no parent on main; proposed row P2 | the parser cases on the two forms of absence |
+| `UI-REQ-006` | no parent on main; proposed row P1 | `npm test` (11 of 11) |
+| `UI-REQ-007` | rule of the work (not a system behaviour): no system parent by nature | - |
+| `UI-REQ-008` | no parent on main; proposed row P3 | `npm run typecheck` (exit 0) |
+
+### Proposed system requirements rows (for the operator; none is written by the lead)
+
+1. **Proposed row P1.** The ecosystem shall give the status of its members and hosts as one reading in a fixed form, read by every view of the status; the data of that reading shall be defined once, as one coherent set of datatypes that the language of every view can carry.
+2. **Proposed row P2.** A value of the status that is not measured, or for which no record exists, shall say which of the two it is; a value that is measured shall carry its unit.
+3. **Proposed row P3.** Each software deliverable of the ecosystem shall be verifiable by one command.
+4. **Proposed row P4.** The status view shall be readable without colour alone and from three metres, each fact at a fixed position.
+5. **Proposed row P5.** The status of a host of the ecosystem shall state its hardware as measurements, one component per line, and for each of its backup disks its presence, health, free space and the age of its last backup.
+6. **Proposed row P6.** The status view shall start at the sign-in of the operator's laptop and run unattended, without a user.
 
 ## Open points (brought to the lanes)
 1. Group names: a `string` (a new group needs no change of a type) or an enum (a typo is caught, a new group is a change of the type). The draft uses `string` with the known groups listed in the README.
